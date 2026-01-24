@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Công cụ tạo mã QR code chuyên nghiệp với logo, viền, màu sắc tùy chỉnh - GRAP FIFA Team">
+    <meta name="keywords" content="qr code generator, qr with logo, custom qr, tạo mã QR có logo, GRAP FIFA">
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="QR Code Pro - GRAP FIFA Team" />
+    <meta property="og:image" content="https://i.imgur.com/rUldJC2.jpg" />
+    <title>QR Code Pro - GRAP FIFA Team</title>
+    <link rel="shortcut icon" href="https://i.imgur.com/83Gs09S.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Orbitron:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --accent: #6366f1;
+            --accent-dark: #4f46e5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            font-family: 'Poppins', 'Inter', sans-serif;
+            color: #f8fafc;
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            display: flex;            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader {
+            width: 70px;
+            height: 70px;
+            position: relative;
+        }
+
+        .loader-circle {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid transparent;
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loader-circle:nth-child(2) {
+            border-top-color: #8b5cf6;
+            animation: spin 1.5s linear infinite;
+        }
+
+        .loader-circle:nth-child(3) {
+            border-top-color: #ec4899;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loader-text {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            background: linear-gradient(90deg, #667eea, #ec4899, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Floating particles background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .main-wrapper {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header with logo */
+        .header-container {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease;
+        }
+
+        .logo-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 20px 30px;
+            margin-bottom: 20px;
+        }
+        .logo-icon {
+            font-size: 2.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .brand-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #667eea, #ec4899, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .brand-subtitle {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            margin-top: 5px;
+            font-weight: 400;
+        }
+
+        /* Glass cards */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);            z-index: 1;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+        
+        /* Tab styling */
+        .tab-header {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 8px;
+        }
+        
+        .tab-button {
+            flex: 1;
+            padding: 18px 24px;
+            border: none;
+            background: transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .tab-button:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #e2e8f0;
+        }
+        
+        .tab-button.active-tab {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .tab-content {
+            display: none;            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Form elements */
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #e2e8f0;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        label i {
+            color: var(--accent);
+        }
+        
+        .required-field {
+            color: #f87171;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        input::placeholder, textarea::placeholder {
+            color: #94a3b8;        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+        
+        select option {
+            background: #1e293b;
+            color: white;
+        }
+        
+        /* Buttons */
+        .button-container {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 18px 32px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .btn:hover::after {
+            left: 100%;
+        }
+        
+        /* QR Display */
+        .qr-display-container {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        #qrcodeCanvas {
+            width: 320px;
+            height: 320px;
+            max-width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            background: white;
+            padding: 20px;
+            transition: all 0.4s ease;
+        }
+        
+        #qrcodeCanvas:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);        }
+        
+        /* Loading overlay */
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.9);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            border-radius: 24px;
+        }
+        
+        .loading-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        /* Customization Panel */
+        .custom-panel {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .custom-panel h3 {
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .color-picker-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .logo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));            gap: 12px;
+            margin-top: 10px;
+        }
+        
+        .logo-item {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+        
+        .logo-item:hover {
+            transform: scale(1.1);
+            border-color: var(--accent);
+        }
+        
+        .logo-item.active {
+            border-color: var(--accent);
+            background: rgba(99, 102, 241, 0.2);
+        }
+        
+        .logo-item img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+        
+        .upload-logo-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px dashed #6366f1;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .upload-logo-btn:hover {
+            background: rgba(99, 102, 241, 0.15);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;            padding: 30px 0;
+            margin-top: 40px;
+            color: #94a3b8;
+            font-size: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .team-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(168, 85, 247, 0.1));
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 50px;
+            padding: 12px 24px;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+        
+        .team-name {
+            background: linear-gradient(90deg, #667eea, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-wrapper {
+                padding: 15px;
+                margin: 20px auto;
+            }
+            
+            .glass-card {
+                padding: 25px;
+            }
+            
+            .brand-title {
+                font-size: 2rem;
+            }
+            
+            .button-container {
+                flex-direction: column;
+            }
+            
+            #qrcodeCanvas {
+                width: 280px;
+                height: 280px;            }
+            
+            .tab-header {
+                flex-direction: column;
+            }
+            
+            .color-picker-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+        </div>
+        <div class="loader-text">QR Code Pro</div>
+    </div>
+
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+    
+    <!-- Main Content -->
+    <div class="main-wrapper" style="display: none;">
+        <!-- Header -->
+        <div class="header-container">
+            <div class="logo-container">
+                <i class="fas fa-qrcode logo-icon"></i>
+                <div>
+                    <h1 class="brand-title">QR CODE PRO</h1>
+                    <p class="brand-subtitle">Công cụ tạo mã QR chuyên nghiệp</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Card -->
+        <div class="glass-card">
+            <div class="loading-overlay" id="cardLoading">
+                <div class="loader" style="width: 50px; height: 50px;">
+                    <div class="loader-circle"></div>
+                </div>
+                <div style="margin-top: 15px; color: #cbd5e1;">Đang xử lý...</div>
+            </div>
+            
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-white mb-2"><i class="fas fa-magic mr-3"></i>Tạo QR Code</h2>                <p class="text-gray-300">Chọn loại QR Code bạn muốn tạo</p>
+            </div>
+            
+            <!-- Tabs -->
+            <div class="tab-header">
+                <button class="tab-button active-tab" onclick="switchTab('textQR', this)">
+                    <i class="fas fa-font"></i>
+                    <span>Văn Bản</span>
+                </button>
+                <button class="tab-button" onclick="switchTab('bankQR', this)">
+                    <i class="fas fa-university"></i>
+                    <span>Chuyển Khoản</span>
+                </button>
+                <button class="tab-button" onclick="switchTab('imageLinkQR', this)">
+                    <i class="fas fa-link"></i>
+                    <span>Link Ảnh</span>
+                </button>
+            </div>
+            
+            <!-- Text QR Tab -->
+            <div id="textQR" class="tab-content active">
+                <div class="form-group">
+                    <label for="message">
+                        <i class="fas fa-edit"></i>
+                        <span>Nội dung văn bản</span>
+                    </label>
+                    <textarea 
+                        id="message" 
+                        placeholder="Nhập văn bản, URL, hoặc thông tin bạn muốn mã hóa..." 
+                        rows="5"
+                    ></textarea>
+                </div>
+            </div>
+            
+            <!-- Bank QR Tab -->
+            <div id="bankQR" class="tab-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="form-group">
+                        <label for="bank_id">
+                            <i class="fas fa-bank"></i>
+                            <span>Ngân hàng <span class="required-field">*</span></span>
+                        </label>
+                        <select id="bank_id">
+                            <option value="">-- Chọn ngân hàng --</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="account_no">
+                            <i class="fas fa-credit-card"></i>                            <span>Số tài khoản <span class="required-field">*</span></span>
+                        </label>
+                        <input 
+                            id="account_no" 
+                            type="text" 
+                            placeholder="Nhập số tài khoản"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="account_name">
+                            <i class="fas fa-user"></i>
+                            <span>Tên người thụ hưởng</span>
+                        </label>
+                        <input 
+                            id="account_name" 
+                            type="text" 
+                            placeholder="Nhập tên chủ tài khoản"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="amount">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>Số tiền (VND)</span>
+                        </label>
+                        <input 
+                            id="amount" 
+                            type="text" 
+                            placeholder="Nhập số tiền"
+                            oninput="formatCurrency(this)"
+                        >
+                    </div>
+                    
+                    <div class="form-group md:col-span-2">
+                        <label for="description">
+                            <i class="fas fa-comment-alt"></i>
+                            <span>Nội dung chuyển khoản</span>
+                        </label>
+                        <input 
+                            id="description" 
+                            type="text" 
+                            placeholder="Nhập nội dung chuyển khoản"
+                        >
+                    </div>
+                    
+                    <div class="form-group md:col-span-2">
+                        <label for="template">
+                            <i class="fas fa-palette"></i>
+                            <span>Kiểu hiển thị QR</span>                        </label>
+                        <select id="template">
+                            <option value="compact">QR với logo ngân hàng</option>
+                            <option value="compact2">QR với thông tin đầy đủ</option>
+                            <option value="qr_only">Chỉ QR code đơn giản</option>
+                            <option value="print">QR chuẩn in ấn</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Image Link QR Tab -->
+            <div id="imageLinkQR" class="tab-content">
+                <div class="form-group">
+                    <label for="imageUrl">
+                        <i class="fas fa-image"></i>
+                        <span>Link ảnh (phải là URL trực tiếp đến ảnh)</span>
+                    </label>
+                    <input 
+                        id="imageUrl" 
+                        type="url" 
+                        placeholder="https://example.com/your-image"
+                    >
+                    <p class="text-gray-400 text-sm mt-2">
+                        Ví dụ: https://i.imgur.com/abc
+                    </p>
+                </div>
+                <div id="imagePreviewLink" class="mt-4 hidden">
+                    <p class="text-gray-300 mb-2">Xem trước ảnh:</p>
+                    <img id="previewFromUrl" class="max-w-full h-auto rounded-lg border border-gray-700 max-h-40" />
+                </div>
+            </div>
+
+            <!-- Customization Panel -->
+            <div class="custom-panel">
+                <h3><i class="fas fa-sliders-h"></i> Tùy chỉnh QR</h3>
+                
+                <div class="color-picker-row">
+                    <div>
+                        <label>Màu mã QR</label>
+                        <input type="color" id="qrColor" value="#000000" class="w-full h-10 rounded-lg cursor-pointer">
+                    </div>
+                    <div>
+                        <label>Màu nền</label>
+                        <input type="color" id="bgColor" value="#ffffff" class="w-full h-10 rounded-lg cursor-pointer">
+                    </div>
+                </div>
+
+                <h3 class="mt-6"><i class="fas fa-icons"></i> Logo trung tâm</h3>
+                <div class="logo-grid">                    <!-- Social logos -->
+                    <div class="logo-item" data-logo="https://cdn-icons-png.flaticon.com/512/1384/1384060.png">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="Facebook">
+                    </div>
+                    <div class="logo-item" data-logo="https://cdn-icons-png.flaticon.com/512/1384/1384020.png">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Instagram_logo.png/1280px-Instagram_logo.png" alt="Instagram">
+                    </div>
+                    <div class="logo-item" data-logo="https://cdn-icons-png.flaticon.com/512/1384/1384027.png">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1384/1384027.png" alt="YouTube">
+                    </div>
+                    <div class="logo-item" data-logo="https://cdn-icons-png.flaticon.com/512/1384/1384031.png">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1384/1384031.png" alt="TikTok">
+                    </div>
+                    <div class="logo-item" data-logo="https://cdn-icons-png.flaticon.com/512/1384/1384035.png">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1384/1384035.png" alt="Zalo">
+                    </div>
+                    <div class="logo-item" data-logo="none">
+                        <i class="fas fa-times text-red-400 text-xl"></i>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <div class="upload-logo-btn" onclick="document.getElementById('customLogoInput').click()">
+                        <i class="fas fa-upload mr-2"></i> Tải logo của bạn
+                    </div>
+                    <input type="file" id="customLogoInput" accept="image/*" style="display:none;" onchange="handleCustomLogo(this)">
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="button-container mt-6">
+                <button class="btn btn-primary" onclick="generateQR()">
+                    <i class="fas fa-qrcode"></i>
+                    <span>Tạo QR Code</span>
+                </button>
+                <button class="btn btn-secondary" onclick="downloadQR()">
+                    <i class="fas fa-download"></i>
+                    <span>Tải Xuống</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- QR Display Card -->
+        <div class="glass-card">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-white mb-2"><i class="fas fa-image mr-3"></i>QR Code Của Bạn</h2>
+                <p class="text-gray-300">Mã QR sẽ xuất hiện ở đây sau khi tạo</p>
+            </div>
+            
+            <div class="qr-display-container">
+                <canvas id="qrcodeCanvas" width="1000" height="1000"></canvas>                <p class="text-gray-300 mt-6">Quét mã QR để kiểm tra hoặc tải xuống để sử dụng</p>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer>
+            <p>© 2026 QR Code. Tất cả quyền được bảo lưu.</p>
+            <div class="team-badge">
+                <i class="fas fa-users"></i>
+                <span>Phát triển bởi <span class="team-name">GRAP FIFA TEAM</span></span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <!-- QR Code Generator -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    
+    <script>
+        // Global vars
+        let selectedLogo = null;
+        let customLogoFile = null;
+
+        // Preloader
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('preloader').style.opacity = '0';
+                setTimeout(function() {
+                    document.getElementById('preloader').style.display = 'none';
+                    document.querySelector('.main-wrapper').style.display = 'block';
+                }, 500);
+            }, 1000);
+        });
+
+        // Particles
+        particlesJS("particles-js", {
+            particles: { number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#6366f1" },
+                shape: { type: "circle" },
+                opacity: { value: 0.3, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#8b5cf6",
+                    opacity: 0.2,
+                    width: 1
+                },                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" }
+                }
+            },
+            retina_detect: true
+        });
+
+        // Tab switching
+        function switchTab(tabId, button) {
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active-tab'));
+            button.classList.add('active-tab');
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Load banks
+        async function loadBanks() {
+            try {
+                const res = await fetch('https://api.vietqr.io/v2/banks');
+                const data = await res.json();
+                if (data?.data) {
+                    const sel = document.getElementById('bank_id');
+                    data.data.filter(b => b.isTransfer === 1)
+                        .sort((a,b) => a.name.localeCompare(b.name))
+                        .forEach(b => {
+                            const opt = document.createElement('option');
+                            opt.value = b.bin;
+                            opt.textContent = b.shortName || b.name;
+                            sel.appendChild(opt);
+                        });
+                }
+            } catch (e) {
+                console.error(e);
+                const fallback = [
+                    {bin:'970422',name:'MB Bank'},{bin:'970436',name:'Vietcombank'},
+                    {bin:'970407',name:'Techcombank'},{bin:'970441',name:'VIB'},
+                    {bin:'970416',name:'ACB'},{bin:'970405',name:'VPBank'},                    {bin:'970418',name:'BIDV'},{bin:'970415',name:'Sacombank'}
+                ];
+                const sel = document.getElementById('bank_id');
+                fallback.forEach(b => {
+                    const opt = document.createElement('option');
+                    opt.value = b.bin;
+                    opt.textContent = b.name;
+                    sel.appendChild(opt);
+                });
+            }
+        }
+
+        // Format currency
+        function formatCurrency(input) {
+            let v = input.value.replace(/[^\d]/g, '');
+            if (v) v = parseInt(v).toLocaleString('vi-VN');
+            input.value = v;
+        }
+
+        // Preview image from URL
+        document.getElementById('imageUrl').addEventListener('input', function() {
+            const url = this.value.trim();
+            const preview = document.getElementById('previewFromUrl');
+            const container = document.getElementById('imagePreviewLink');
+            if (!url) return container.classList.add('hidden');
+            try {
+                new URL(url);
+                const img = new Image();
+                img.onload = () => {
+                    preview.src = url;
+                    container.classList.remove('hidden');
+                };
+                img.onerror = () => container.classList.add('hidden');
+                img.src = url;
+            } catch (e) {
+                container.classList.add('hidden');
+            }
+        });
+
+        // Logo selection
+        document.querySelectorAll('.logo-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.logo-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                const logoUrl = this.getAttribute('data-logo');
+                selectedLogo = logoUrl === 'none' ? null : logoUrl;
+                customLogoFile = null;
+            });
+        });
+        // Handle custom logo upload
+        function handleCustomLogo(input) {
+            if (!input.files[0]) return;
+            const file = input.files[0];
+            if (!file.type.match('image.*')) {
+                alert('Vui lòng chọn file hình ảnh!');
+                return;
+            }
+            customLogoFile = file;
+            // Reset social logo selection
+            document.querySelectorAll('.logo-item').forEach(i => i.classList.remove('active'));
+        }
+
+        // Generate QR with customization
+        async function generateQR() {
+            const loading = document.getElementById('cardLoading');
+            loading.classList.add('active');
+
+            let data = '';
+            if (document.getElementById('textQR').classList.contains('active')) {
+                data = document.getElementById('message').value.trim();
+                if (!data) { alert('Vui lòng nhập nội dung'); loading.classList.remove('active'); return; }
+            } else if (document.getElementById('bankQR').classList.contains('active')) {
+                const bankId = document.getElementById('bank_id').value;
+                const accNo = document.getElementById('account_no').value.trim();
+                if (!bankId || !accNo) { alert('Thiếu thông tin ngân hàng'); loading.classList.remove('active'); return; }
+                const template = document.getElementById('template').value;
+                const amount = document.getElementById('amount').value.replace(/[^\d]/g, '');
+                const desc = encodeURIComponent(document.getElementById('description').value.trim());
+                const accName = encodeURIComponent(document.getElementById('account_name').value.trim());
+                data = `https://img.vietqr.io/image/${bankId}-${accNo}-${template}.png?amount=${amount}&addInfo=${desc}&accountName=${accName}`;
+            } else if (document.getElementById('imageLinkQR').classList.contains('active')) {
+                data = document.getElementById('imageUrl').value.trim();
+                if (!data) { alert('Vui lòng nhập link ảnh'); loading.classList.remove('active'); return; }
+                try { new URL(data); } catch (e) { alert('Link không hợp lệ'); loading.classList.remove('active'); return; }
+            }
+
+            // Get colors
+            const fgColor = document.getElementById('qrColor').value;
+            const bgColor = document.getElementById('bgColor').value;
+
+            // Create QR
+            const qr = qrcode(0, 'M');
+            qr.addData(data);
+            qr.make();
+
+            const canvas = document.getElementById('qrcodeCanvas');
+            const ctx = canvas.getContext('2d');
+            const size = 1000;
+            const cellSize = Math.floor(size / qr.getModuleCount());
+            // Clear canvas
+            ctx.fillStyle = bgColor;
+            ctx.fillRect(0, 0, size, size);
+
+            // Draw QR modules
+            for (let row = 0; row < qr.getModuleCount(); row++) {
+                for (let col = 0; col < qr.getModuleCount(); col++) {
+                    if (qr.isDark(row, col)) {
+                        ctx.fillStyle = fgColor;
+                        ctx.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+                    }
+                }
+            }
+
+            // Draw logo in center
+            if (selectedLogo || customLogoFile) {
+                const logoSize = size * 0.2; // 20% of QR
+                const logoX = (size - logoSize) / 2;
+                const logoY = (size - logoSize) / 2;
+
+                const img = new Image();
+                img.onload = () => {
+                    ctx.drawImage(img, logoX, logoY, logoSize, logoSize);
+                    loading.classList.remove('active');
+                    showNotification('QR Code đã được tạo!', 'success');
+                };
+                img.onerror = () => {
+                    loading.classList.remove('active');
+                    showNotification('Lỗi khi tải logo!', 'error');
+                };
+
+                if (customLogoFile) {
+                    const reader = new FileReader();
+                    reader.onload = e => img.src = e.target.result;
+                    reader.readAsDataURL(customLogoFile);
+                } else {
+                    img.src = selectedLogo;
+                }
+            } else {
+                loading.classList.remove('active');
+                showNotification('QR Code đã được tạo!', 'success');
+            }
+        }
+
+        // Download QR
+        function downloadQR() {
+            const canvas = document.getElementById('qrcodeCanvas');
+            const link = document.createElement('a');
+            link.download = 'qrcode-grapfifa.png';            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // Notification
+        function showNotification(message, type) {
+            const notif = document.createElement('div');
+            notif.className = `fixed top-6 right-6 px-6 py-4 rounded-lg shadow-lg z-50 transform transition-transform duration-300 ${type === 'success' ? 'bg-green-500' : 'bg-red-500'}`;
+            notif.textContent = message;
+            notif.style.color = 'white';
+            notif.style.fontWeight = '500';
+            document.body.appendChild(notif);
+            setTimeout(() => notif.style.transform = 'translateX(0)', 10);
+            setTimeout(() => {
+                notif.style.transform = 'translateX(100%)';
+                setTimeout(() => document.body.removeChild(notif), 300);
+            }, 3000);
+        }
+
+        // Init
+        $(document).ready(function() {
+            loadBanks();
+            document.getElementById('message').placeholder = "Nhập văn bản, URL...\nVí dụ: https://grapfifa.com";
+
+            // Observer
+            const obs = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            document.querySelectorAll('.glass-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s, transform 0.5s';
+                obs.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
